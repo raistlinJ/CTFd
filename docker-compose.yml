@@ -38,7 +38,7 @@ services:
     command: chown -R 1001:1001 /var/uploads /var/log/CTFd
 
   nginx:
-    image: nginx:stable
+    image: nginx:1.30.8
     restart: always
     volumes:
       - ./conf/nginx/http.conf:/etc/nginx/nginx.conf
