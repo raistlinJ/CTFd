@@ -39,7 +39,7 @@ services:
     command: chown -R 1001:1001 /var/uploads /var/log/CTFd
 
   nginx:
-    image: nginx:stable
+    image: nginx:1.30.8
     restart: always
     volumes:
       - ./conf/nginx/http.conf:/etc/nginx/nginx.conf
@@ -74,11 +74,12 @@ services:
         internal:
 ########### optional ##############
 ####
-  # nginx
-  nginx:
+  # Optional HTTPS proxy. Supply its TLS files before enabling the profile.
+  nginx-https:
+   profiles: ["https"]
    container_name: nginx_ctfd_compose
    restart: always
-   image: nginx
+   image: nginx:1.31.10
    volumes:
    - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
    - ./nginx/mysite.template:/etc/nginx/conf.d/mysite.template
